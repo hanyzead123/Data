@@ -1,0 +1,22 @@
+# The illustrative 20-minute schedule from the project brief, as an explicit
+# schedule.  Targets are controller requests; labels come from measured PSI.
+#
+#   sudo python -m aios run --config configs/cpu_20min_example.toml
+
+[session]
+category = "cpu"
+duration_s = 1200
+output_dir = "sessions"
+seed = 1
+
+[schedule]
+mode = "explicit"
+phases = [
+  { duration_s = 180, target = "normal" },
+  { duration_s = 180, target = "little" },
+  { duration_s = 240, target = "medium" },
+  { duration_s = 240, target = "high" },
+  { duration_s = 120, target = "critical" },
+  { duration_s = 120, target = "medium" },
+  { duration_s = 120, target = "normal" },
+]

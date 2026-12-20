@@ -1,0 +1,267 @@
+{
+  "summary": "PASS: 30 rows, gaps=0, label recompute exact, episodes not fully achieved=0, pressured episodes with evidence=0/0, collector cpu=0.4% of 1 core",
+  "passed": true,
+  "checks": {
+    "rows": 30,
+    "schema": {
+      "columns": 421,
+      "documented": true,
+      "undocumented": [],
+      "duplicate_columns": false,
+      "ok": true
+    },
+    "time": {
+      "monotonic_increasing": true,
+      "index_increasing": true,
+      "wall_clock_increasing": true,
+      "index_gaps": 0,
+      "missed_samples_recorded": 0,
+      "dt_mean_s": 1.0000677475,
+      "dt_min_s": 0.9998099630000041,
+      "dt_max_s": 1.002059016000004,
+      "dt_std_s": 0.00038158027382413634,
+      "lateness_p50_s": 0.00015943900000081612,
+      "lateness_p99_s": 0.0003452460000090696,
+      "lateness_max_s": 0.0003452460000090696,
+      "expected_rows": 30,
+      "completeness": 1.0,
+      "ok": true
+    },
+    "missing": {
+      "core_missing_fraction": {
+        "psi_cpu_some_pct": 0.0,
+        "psi_memory_some_pct": 0.0,
+        "psi_io_some_pct": 0.0,
+        "cpu_util_pct": 0.0,
+        "mem_memavailable_kb": 0.0,
+        "vm_pgfault_per_s": 0.0
+      },
+      "always_missing": [
+        "ctl_cpu_cap",
+        "ctl_cpu_duty",
+        "ctl_cpu_family",
+        "ctl_cpu_memory_high_bytes",
+        "ctl_io_cap",
+        "ctl_io_duty",
+        "ctl_io_family",
+        "ctl_io_memory_high_bytes",
+        "ctl_memory_cap",
+        "ctl_memory_duty",
+        "ctl_memory_family",
+        "ctl_memory_memory_high_bytes",
+        "disk_read_await_ms",
+        "pdisk_read_await_ms",
+        "psi_cpu_system_full_sustained_pct",
+        "sched_run_ms_per_s",
+        "sched_timeslices_per_s",
+        "sched_wait_ms_per_s",
+        "vm_workingset_activate_per_s",
+        "vm_workingset_refault_per_s"
+      ],
+      "partially_missing": {
+        "disk_write_await_ms": 0.7667,
+        "label_cpu": 0.3,
+        "label_cpu_cgroup_sustained": 0.3,
+        "label_cpu_system_sustained": 0.3,
+        "label_dominant_resource": 0.3,
+        "label_io": 0.3,
+        "label_io_cgroup_sustained": 0.3,
+        "label_io_system_sustained": 0.3,
+        "label_memory": 0.3,
+        "label_memory_cgroup_sustained": 0.3,
+        "label_memory_system_sustained": 0.3,
+        "label_name_overall": 0.3,
+        "label_overall": 0.3,
+        "pdisk_write_await_ms": 0.7667,
+        "psi_cpu_cgroup_full_sustained_pct": 0.3,
+        "psi_cpu_cgroup_some_sustained_pct": 0.3,
+        "psi_cpu_system_some_sustained_pct": 0.3,
+        "psi_io_cgroup_full_sustained_pct": 0.3,
+        "psi_io_cgroup_some_sustained_pct": 0.3,
+        "psi_io_system_full_sustained_pct": 0.3,
+        "psi_io_system_some_sustained_pct": 0.3,
+        "psi_memory_cgroup_full_sustained_pct": 0.3,
+        "psi_memory_cgroup_some_sustained_pct": 0.3,
+        "psi_memory_system_full_sustained_pct": 0.3,
+        "psi_memory_system_some_sustained_pct": 0.3
+      },
+      "ok": true
+    },
+    "labels": {
+      "recomputed_mismatches": {},
+      "ok": true,
+      "policy": "aios-psi-v1",
+      "thresholds": {
+        "cpu": {
+          "some": [
+            5.0,
+            20.0,
+            40.0,
+            70.0
+          ]
+        },
+        "memory": {
+          "some": [
+            2.0,
+            10.0,
+            25.0,
+            45.0
+          ],
+          "full": [
+            1.0,
+            5.0,
+            12.0,
+            25.0
+          ]
+        },
+        "io": {
+          "some": [
+            5.0,
+            15.0,
+            35.0,
+            60.0
+          ],
+          "full": [
+            2.0,
+            8.0,
+            20.0,
+            40.0
+          ]
+        }
+      }
+    },
+    "requested_vs_observed": {
+      "cpu": {
+        "agreement": 1.0,
+        "n": 12
+      },
+      "memory": {
+        "agreement": 1.0,
+        "n": 12
+      },
+      "io": {
+        "agreement": 1.0,
+        "n": 12
+      }
+    },
+    "label_coverage_all_phases": {
+      "cpu": {
+        "normal": 21,
+        "little": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "memory": {
+        "normal": 21,
+        "little": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "io": {
+        "normal": 21,
+        "little": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "overall": {
+        "normal": 21,
+        "little": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      }
+    },
+    "episodes": {
+      "status_counts": {},
+      "achieved_levels": [],
+      "unachieved": []
+    },
+    "pressure_evidence": {
+      "episodes_checked": 0,
+      "pressured_episodes": 0,
+      "pressured_with_supporting_evidence": 0,
+      "baseline_samples": 22,
+      "baseline_means": {
+        "cpu": {
+          "procs_running": 1.0,
+          "sched_runnable": 1.0,
+          "load1": 0.2372727272727273,
+          "sched_wait_ms_per_s": null,
+          "cpu_util_pct": 0.028400229694057786
+        },
+        "memory": {
+          "vm_pgmajfault_per_s": 0.0,
+          "vm_pswpin_per_s": 0.0,
+          "vm_pswpout_per_s": 0.0,
+          "vm_pgscan_direct_per_s": 0.0,
+          "vm_pgscan_kswapd_per_s": 0.0,
+          "vm_workingset_refault_anon_per_s": 0.0,
+          "vm_workingset_refault_file_per_s": 0.0,
+          "vm_allocstall_per_s": 0.0
+        },
+        "io": {
+          "pdisk_read_await_ms": null,
+          "pdisk_write_await_ms": 4.337418889689978,
+          "pdisk_util_pct": 0.12728369252213187,
+          "pdisk_queue_depth_avg": 0.04477202877582099,
+          "cpu_iowait_pct": 0.008526280629939166,
+          "procs_blocked": 0.0
+        }
+      },
+      "details": []
+    },
+    "safety": {
+      "safety_actions": 0,
+      "worker_exits": 0,
+      "unachievable_events": 0,
+      "family_switches": 0,
+      "system_oom_kills_during_session": 0,
+      "fatal_error": null
+    },
+    "collector_overhead": {
+      "cpu_pct_of_one_core_mean": 0.3639366666666666,
+      "sample_work_ms_mean": 3.2744148000010873,
+      "sample_work_ms_p99": 8.458024999995928,
+      "rss_kb_max": 146532
+    },
+    "storage": {
+      "system_metrics": {
+        "parquet_verified": true,
+        "csv_archive_verified": null,
+        "csv_bytes": 65467,
+        "parquet_bytes": 156446,
+        "csv_removed": true
+      },
+      "process_metrics": {
+        "parquet_verified": true,
+        "csv_archive_verified": null,
+        "csv_bytes": 34309,
+        "parquet_bytes": 18826,
+        "csv_removed": true
+      },
+      "episodes": {
+        "parquet_verified": true,
+        "csv_archive_verified": null,
+        "csv_bytes": 579,
+        "parquet_bytes": 8546,
+        "csv_removed": true
+      },
+      "transitions": {
+        "parquet_verified": true,
+        "csv_archive_verified": null,
+        "csv_bytes": 85,
+        "parquet_bytes": 984,
+        "csv_removed": true
+      },
+      "ok": true
+    },
+    "reproducibility": {
+      "schedule_regenerates_from_seed": true,
+      "seed": 1,
+      "config_fingerprint": "61cf607d175ea4337cdc26722ea5a1d110ea06b8cc75445cf6d65c07a2b82661"
+    }
+  }
+}

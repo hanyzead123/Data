@@ -1,0 +1,16 @@
+# Memory pressure with tighter safety margins (e.g. a laptop that is also in use).
+
+[session]
+category = "memory"
+duration_s = 1800
+output_dir = "sessions"
+
+[workloads.memory]
+families = ["mem_alloc_churn", "mem_pagecache", "mem_anon_thrash"]
+working_set_frac = 0.20
+max_overcommit = 2.5
+
+[safety]
+mem_available_min_pct = 15.0
+swap_used_max_pct = 70.0
+memory_reserve_pct = 25.0
