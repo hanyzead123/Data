@@ -1,6 +1,0 @@
-# Runtime: Python >= 3.11 on Linux (>= 3.14 for stdlib zstd raw-snapshot
-# compression; older versions fall back to xz).  Only pyarrow is optional:
-# without it tables are stored as verified, byte-exact zstd CSV.
-pyarrow>=14
-# tests
-pytest
