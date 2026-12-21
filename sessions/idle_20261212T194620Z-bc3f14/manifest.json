@@ -1,0 +1,48 @@
+{
+ "files": {
+  "episodes.parquet": {
+   "bytes": 8546,
+   "sha256": "1d18d475ae649327cf7b7a56bbf98226aba12b372b5a4b198ee05f5a076bddaf"
+  },
+  "events.jsonl": {
+   "bytes": 598,
+   "sha256": "b52505cb87e970e11fb4a57b7f6b12e74d35779e66d009d527fdd62a05338df8"
+  },
+  "features.json": {
+   "bytes": 88044,
+   "sha256": "20f4b8f0f94ce7b06659fd2e336dabbac51b9aed83b66c2f73d32df5e6e08bae"
+  },
+  "process_metrics.parquet": {
+   "bytes": 18826,
+   "sha256": "df729c8680ec773c262f0227fc53eea8132917464dc5e802ec1ad3401d664f0a"
+  },
+  "raw_snapshots.jsonl.zst": {
+   "bytes": 7357,
+   "sha256": "e97a1cf65b35d2c3d7cb8bd8638516dce964d0edb13d8a60fbbd82d8f9386f3f"
+  },
+  "schedule.txt": {
+   "bytes": 38,
+   "sha256": "3aae59f3922b72df899f0b27b98655f2d01ae6c86fa0bff2deb2783130824aff"
+  },
+  "session.json": {
+   "bytes": 12189,
+   "sha256": "e7eb4de7a30dfcbfb6179bca8b8308e909c44ea46f418b47e32a5bd752149748"
+  },
+  "storage_report.json": {
+   "bytes": 1673,
+   "sha256": "05a7f9c8667a416d9de129f94a403913142b1b7d33901d9a1ce4bead867c27aa"
+  },
+  "system_metrics.parquet": {
+   "bytes": 156446,
+   "sha256": "ceefb3eb14119b2dee90a2e2b63308f3fe9fc84479ee41505925e29f8f0aefd8"
+  },
+  "transitions.parquet": {
+   "bytes": 984,
+   "sha256": "8ad26de151b10651df7cd368c66eec8a69eda180a994da8efef49a9f3b4141e9"
+  },
+  "validation_report.json": {
+   "bytes": 7120,
+   "sha256": "cddf6558c8241f9df92c9d68d876f345c8e655715ea03244ed9f36de20b5841d"
+  }
+ }
+}

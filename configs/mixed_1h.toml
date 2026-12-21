@@ -1,0 +1,34 @@
+# One hour of generated, seeded, varied mixed-resource pressure.
+#
+#   sudo python -m aios run --config configs/mixed_1h.toml
+#
+# Re-use calibration from earlier sessions to skip the calibration phase:
+#   sudo python -m aios run --config configs/mixed_1h.toml \
+#        --calibration sessions/cpu_*/calibration.json \
+#        --calibration sessions/memory_*/calibration.json \
+#        --calibration sessions/io_*/calibration.json
+
+[session]
+category = "mixed"
+duration_s = 3600
+output_dir = "sessions"
+seed = 2026
+
+[schedule]
+mode = "generated"
+min_episode_s = 60
+max_episode_s = 240
+include_ramps = true
+include_spikes = true
+mixed_resource_prob = 0.7
+
+[sampling]
+interval_s = 1.0
+process_interval_s = 5.0
+raw_interval_s = 1.0
+
+[workloads.calibration]
+enabled = true
+steps = [0.15, 0.4, 0.7, 1.0]
+hold_s = 15
+settle_s = 5
