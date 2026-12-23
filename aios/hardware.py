@@ -108,6 +108,11 @@ def detect_cgroup() -> dict:
     return info
 
 
+def cpu_environment():
+    from .cpu_environment import collect_cpu_environment
+    return collect_cpu_environment(PROC, SYS, CGROUP_ROOT)
+
+
 def detect(work_dir: Optional[str] = None, output_dir: Optional[str] = None) -> dict:
     mem = procfs.parse_meminfo(read_text(f"{PROC}/meminfo") or "")
     uname = platform.uname()
@@ -160,6 +165,7 @@ def detect(work_dir: Optional[str] = None, output_dir: Optional[str] = None) -> 
         "arch": uname.machine,
         "virtualization": virt,
         "cpu_model": _cpu_model(),
+        "cpu_environment": cpu_environment(),
         "logical_cpus": os.cpu_count(),
         "usable_cpus": len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count(),
         "mem_total_kb": mem.get("MemTotal"),

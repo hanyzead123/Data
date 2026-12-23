@@ -152,15 +152,20 @@ def parse_schedstat(text: str) -> dict:
     """/proc/schedstat -> totals across CPUs of running ns, run-queue wait ns, timeslices."""
     run = wait = slices = 0
     ncpu = 0
+    cpu_ids = []
+    version = None
     for line in text.splitlines():
         p = line.split()
-        if p and p[0].startswith("cpu") and len(p) >= 10:
+        if p and p[0] == "version" and len(p) == 2:
+            version = p[1]
+        if p and p[0].startswith("cpu") and p[0][3:].isdigit() and len(p) >= 10:
+            cpu_ids.append(p[0])
             # fields: cpuN yld_count legacy sched_count sched_goidle ttwu ttwu_local run_ns wait_ns slices
             run += int(p[7])
             wait += int(p[8])
             slices += int(p[9])
             ncpu += 1
-    return {"run_ns": run, "wait_ns": wait, "timeslices": slices, "ncpu": ncpu}
+    return {"run_ns": run, "wait_ns": wait, "timeslices": slices, "ncpu": ncpu, "cpu_ids": sorted(cpu_ids), "version": version} if ncpu else None
 
 
 # ---------------------------------------------------------------- /proc/[pid]

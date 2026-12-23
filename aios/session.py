@@ -599,6 +599,13 @@ class Session:
             "safety_actions": self.safety_events,
             "timings": self.timings,
             "threshold_policy": self.cfg["labeling"]["policy_version"],
+            "cpu_label_definition": {
+                "measurement": "system CPU PSI some interval percentage",
+                "aggregation": "arithmetic mean of sustained sample window",
+                "thresholds": self.cfg["labeling"]["thresholds"]["cpu"],
+                "window_s": self.cfg["labeling"]["sustained_window_s"],
+                "deadlock_ground_truth": False,
+            },
             "threshold_fingerprint": threshold_fingerprint(self.cfg),
             "config_fingerprint": config_fingerprint(self.cfg),
             "config": self.cfg, "hardware": getattr(self, "hw", None),

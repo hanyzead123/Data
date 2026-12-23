@@ -1,0 +1,9 @@
+# Collector 0.2.0 / schema 1.1 — incremental CPU upgrade
+
+Overlay the archive contents onto the existing collector root (the directory containing aios/ and run_aios.sh). Back up the existing source first. No datasets or launcher files are included or overwritten.
+
+Run `python -m pytest -q` using the existing environment, then run the existing launcher for a short CPU pilot in an isolated VM. Check validation_report.json, session.json, features.json and system_metrics.csv. Confirm the new PSI delta column is documented as pressure, the hardware metadata is present, and all five labels still use the original thresholds. Check actual sample overhead using existing sample_read_ms, sample_work_ms, collector_cpu_ms and collector_rss_kb columns. Do not start long collections until the pilot passes.
+
+Changes: explicit CPU PSI counter delta; nonfinite elapsed interval guard; scheduler CPU-set/version change guard; guest-visible hardware metadata at session initialization; label definition in session metadata; schema/version bump. Existing pressure thresholds, controller, balancing, workload families and launcher are unchanged. The new column is present for all collection categories. Old schema 1.0 and new 1.1 cannot be merged directly by the existing strict merger; reconcile by named columns offline, retaining schema provenance and deriving old deltas only where valid. No old data is changed.
+
+Limitations: scheduler outliers are not proven fixed; no clipping. Frequency and thermal readings are session-start snapshots, not continuous telemetry; no host topology inference. No new workload families, verified deadlock experiments, forecasting pipeline or runtime overhead benchmark included. These require further work and VM validation. Existing workload/episode IDs and timestamps are retained rather than inventing aliases. Tests are local unit tests, not a privileged VM collection.

@@ -10,6 +10,7 @@ rate in it is ``None`` (explicitly missing).
 from __future__ import annotations
 
 import os
+import math
 import resource as _resource
 import statistics
 import time
@@ -52,7 +53,7 @@ CG_GROUPS = ("workload", "cpu", "memory", "io")
 
 
 def _rate(cur, prev, dt):
-    if cur is None or prev is None or dt <= 0:
+    if cur is None or prev is None or not math.isfinite(dt) or dt <= 0:
         return None
     d = cur - prev
     if d < 0:  # counter reset / wrap: do not invent a value
@@ -132,6 +133,10 @@ class SystemSampler:
                 rate = _rate(d.get("total") if d else None, pd.get("total") if pd else None, dt)
                 # total is in microseconds of stall; % of wall time
                 row[f"{base}_pct"] = None if rate is None else rate / 1e4
+                if r == "cpu" and kind == "some":
+                    row[f"{base}_total_delta_us"] = (
+                        d["total"] - pd["total"] if rate is not None else None
+                    )
 
     def _cpu(self, row, cur, prev, dt):
         st = cur.get("stat")
@@ -168,7 +173,7 @@ class SystemSampler:
         for k in ("load1", "load5", "load15", "sched_runnable", "sched_entities"):
             row[k] = la.get(k) if la else None
         ss, pss = cur.get("schedstat"), (prev.get("schedstat") if prev else None)
-        if ss and pss:
+        if ss and pss and ss.get("cpu_ids") == pss.get("cpu_ids") and ss.get("version") == pss.get("version"):
             row["sched_wait_ms_per_s"] = None if (w := _rate(ss["wait_ns"], pss["wait_ns"], dt)) is None else w / 1e6
             row["sched_run_ms_per_s"] = None if (r := _rate(ss["run_ns"], pss["run_ns"], dt)) is None else r / 1e6
             row["sched_timeslices_per_s"] = _rate(ss["timeslices"], pss["timeslices"], dt)

@@ -37,6 +37,7 @@ RULES = [
     (r"^psi_.*_sustained_pct$", "pressure", "% of wall time", "/proc/pressure (window mean)", "Rolling-window mean stall share used for sustained labels"),
     (r"^psi_.*_pct$", "pressure", "% of wall time", "/proc/pressure/*", "Stall share over the sample interval from total counter delta"),
     (r"^psi_.*_avg(10|60|300)$", "pressure", "%", "/proc/pressure/*", "Kernel exponential moving average"),
+    (r"^psi_cpu_some_total_delta_us$", "pressure", "µs", "/proc/pressure/cpu", "Valid interval stall counter delta"),
     (r"^psi_.*_total_us$", "pressure", "µs (cumulative)", "/proc/pressure/*", "Cumulative stall time"),
     (r"^cg_.*_memory_high_bytes$", "control", "bytes (-1 = unlimited)", "cgroup memory.high", "Workload memory.high setting (controller knob)"),
     (r"^cg_.*_psi_.*_pct$", "pressure_cgroup", "% of wall time", "cgroup *.pressure", "Workload cgroup stall share"),
